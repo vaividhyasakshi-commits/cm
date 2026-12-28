@@ -1,3 +1,4 @@
+import ThemePicker from "./ThemePicker.jsx";
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {company} from './config';
@@ -21,7 +22,7 @@ const faqs=[
  ['What information should I provide for an enquiry?','Include the type of event, preferred date, location, estimated guest count, budget range and the support you need.'],
  ['Can I enquire about more than one service?','Absolutely. Describe all the services you need in the enquiry form, including venue, AV, programme and hosting requirements.']
 ];
-function Brand({light=false}){return <a href="#home" className={'brand'+(light?' light':'')} aria-label="Corporate Manavta home"><img src={asset('logo.png')} alt="CM logo"/><span>Corporate<strong>Manavta</strong></span></a>}
+function Brand({light=false}){return <a href="#home" className={'brand'+(light?' light':'')} aria-label="Corporate Manavata home"><img src={asset('logo.png')} alt="CM logo"/><span>Corporate<strong>Manavata</strong></span></a>}
 function App(){
  const [menu,setMenu]=useState(false),[dropdown,setDropdown]=useState(false),[active,setActive]=useState('home'),[status,setStatus]=useState('');
  const [form,setForm]=useState({name:'',organisation:'',email:'',phone:'',type:'',date:'',message:''});
@@ -57,7 +58,7 @@ function App(){
  <main>
  <section id="home" className="hero"><div className="hero-image" style={{backgroundImage:'url('+asset('hero.webp')+')'}}/><div className="shell hero-inner"><div className="hero-copy"><p className="eyebrow light"><span/> CORPORATE EVENT MANAGEMENT</p><h1>Business meets<br/><em>purpose.</em></h1><p className="hero-text">Corporate meetings, conferences and memorable business experiences.</p><div className="hero-actions"><a href="#contact" className="button white">Plan your event <span>↗</span></a><a href="#services" className="hero-link">Explore our services <span>↓</span></a></div></div><div className="hero-bottom"><span>Meetings. People. Experiences.</span><a href="#about" aria-label="Scroll to About">↓</a></div></div></section>
  <div className="ticker"><div className="shell ticker-inner">{['Corporate meetings','Conferences','Event hosting','Brand experiences'].map(t=><span key={t}>{t}</span>)}</div></div>
- <section id="about" className="section about"><div className="shell about-layout"><div className="about-intro" data-reveal><p className="eyebrow"><span/> WHO WE ARE</p><h2>More than an event.<br/><em>A meaningful experience.</em></h2><div className="about-rule"/></div><div className="about-body" data-reveal><p className="lead">Bringing people, purpose and presentation together.</p><p>Corporate Manavta focuses on creating organised, engaging business events. Whether it's a focused leadership meeting or a large corporate gathering, our approach starts with understanding what matters to your organisation.</p><a href="#approach" className="under-link">Get to know our approach <span>↗</span></a></div></div></section>
+ <section id="about" className="section about"><div className="shell about-layout"><div className="about-intro" data-reveal><p className="eyebrow"><span/> WHO WE ARE</p><h2>More than an event.<br/><em>A meaningful experience.</em></h2><div className="about-rule"/></div><div className="about-body" data-reveal><p className="lead">Bringing people, purpose and presentation together.</p><p>Corporate Manavata focuses on creating organised, engaging business events. Whether it's a focused leadership meeting or a large corporate gathering, our approach starts with understanding what matters to your organisation.</p><a href="#approach" className="under-link">Get to know our approach <span>↗</span></a></div></div></section>
  <section id="services" className="section services">
   <div className="shell service-layout">
     <div className="service-intro" data-reveal>
@@ -92,12 +93,13 @@ function App(){
  </main>
  <footer className="footer"><div className="shell"><div className="footer-invite">
   <div>
-    <p className="eyebrow light"><span/> CORPORATE MANAVTA</p>
+    <p className="eyebrow light"><span/> CORPORATE MANAVATA</p>
     <h2>Great events begin<br/>with a conversation.</h2>
   </div>
   <a href="#contact" className="button white">Let's connect ↗</a>
 </div>
-<div className="footer-grid"><div className="footer-brand"><Brand light/><p>Bringing people, purpose and the right experiences together for corporate events.</p><a href={instagram} target="_blank" rel="noopener noreferrer" className="footer-social">Instagram <span>↗</span></a></div><div><h3>Explore</h3>{nav.map(([name,id])=><a key={id} href={'#'+id}>{name}</a>)}</div><div><h3>Our services</h3>{services.map(s=><a key={s.id} href={'#'+s.id}>{s.name}</a>)}</div><div><h3>Connect</h3><a href="#contact">Plan an event ↗</a><a href={instagram} target="_blank" rel="noopener noreferrer">@corporatemanavata ↗</a>{company.email&&<a href={'mailto:'+company.email}>{company.email}</a>}{company.phone&&<a href={'tel:'+company.phone}>{company.phone}</a>}{company.whatsapp&&<a href={'https://wa.me/'+company.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>}</div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Corporate Manavta. All rights reserved.</p><a href="#home">Back to top ↑</a></div></div></footer>
+<div className="footer-grid"><div className="footer-brand"><Brand light/><p>Bringing people, purpose and the right experiences together for corporate events.</p><a href={instagram} target="_blank" rel="noopener noreferrer" className="footer-social">Instagram <span>↗</span></a></div><div><h3>Explore</h3>{nav.map(([name,id])=><a key={id} href={'#'+id}>{name}</a>)}</div><div><h3>Our services</h3>{services.map(s=><a key={s.id} href={'#'+s.id}>{s.name}</a>)}</div><div><h3>Connect</h3><a href="#contact">Plan an event ↗</a><a href={instagram} target="_blank" rel="noopener noreferrer">@corporatemanavata ↗</a>{company.email&&<a href={'mailto:'+company.email}>{company.email}</a>}{company.phone&&<a href={'tel:'+company.phone}>{company.phone}</a>}{company.whatsapp&&<a href={'https://wa.me/'+company.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>}</div></div><div className="footer-bottom"><p>© {new Date().getFullYear()} Corporate Manavata. All rights reserved.</p><a href="#home">Back to top ↑</a></div></div></footer>
+<ThemePicker />
  </>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
